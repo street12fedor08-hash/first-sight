@@ -1,0 +1,893 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: linear-gradient(135deg, #f8edff, #ffeef5);
+    background-attachment: fixed;
+    color: #393044;
+    min-height: 100vh;
+}
+
+/* ---------- Шапка ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 30px rgba(165, 106, 203, 0.12);
+}
+
+header h1 {
+    color: #a56acb;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #55445f;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #d47bb0;
+}
+
+nav a.login {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 2px solid #b78be5;
+    color: #a56acb;
+}
+
+nav a.login:hover {
+    background: #b78be5;
+    color: white;
+}
+
+/* ---------- Главный блок ---------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 0 70px;
+}
+
+h2 {
+    font-size: clamp(34px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+h2 span {
+    background: linear-gradient(90deg, #b78be5, #ed9bc5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 560px;
+    margin: 0 auto 36px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #6b5a78;
+}
+
+button,
+.main-button {
+    display: inline-block;
+    border: none;
+    padding: 16px 34px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #b78be5, #ed9bc5);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #c99bd766;
+}
+
+/* ---------- Карточки ---------- */
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding-bottom: 80px;
+}
+
+.feature {
+    padding: 32px 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(165, 106, 203, 0.12);
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(165, 106, 203, 0.22);
+}
+
+.feature h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #a56acb;
+}
+
+.feature p {
+    line-height: 1.6;
+    color: #55445f;
+}
+
+/* ---------- Телефоны ---------- */
+@media (max-width: 640px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 60px 0 40px;
+    }
+}
+/* ---------- Страница анкеты ---------- */
+.form-card {
+    max-width: 560px;
+    margin: 50px auto 80px;
+    padding: 40px 36px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 40px rgba(165, 106, 203, 0.18);
+}
+
+.form-title {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #6b5a78;
+    margin-bottom: 30px;
+}
+
+.photo-upload {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e9d5fb, #ffd9ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    overflow: hidden;
+}
+
+.photo-upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-button {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 26px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 2px solid #b78be5;
+    color: #a56acb;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.photo-button:hover {
+    background: #b78be5;
+    color: white;
+}
+
+.field {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.field-row {
+    display: flex;
+    gap: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #55445f;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #eadcf5;
+    border-radius: 14px;
+    background: white;
+    font-family: inherit;
+    font-size: 16px;
+    color: #393044;
+    outline: none;
+    transition: 0.3s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #b78be5;
+    box-shadow: 0 0 0 4px #b78be533;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+form button[type="submit"] {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.form-message {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: 700;
+    color: #a56acb;
+}
+
+@media (max-width: 640px) {
+    .form-card {
+        padding: 30px 20px;
+    }
+
+    .field-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+/* ---------- Страница входа ---------- */
+.login-card {
+    max-width: 440px;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 56px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px 10px;
+    background: none;
+    border-radius: 12px;
+    font-size: 18px;
+    box-shadow: none;
+}
+
+.toggle-password:hover {
+    transform: translateY(-50%);
+    box-shadow: none;
+    background: #f3e8ff;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-size: 15px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #55445f;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: #b78be5;
+    width: 17px;
+    height: 17px;
+}
+
+.forgot,
+.switch-text a {
+    color: #a56acb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot:hover,
+.switch-text a:hover {
+    color: #d47bb0;
+}
+
+.switch-text {
+    margin-top: 26px;
+    text-align: center;
+    color: #6b5a78;
+}
+/* ---------- Кнопка переключения темы ---------- */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #b78be5;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.theme-toggle:hover {
+    transform: none;
+    box-shadow: none;
+    background: #b78be533;
+}
+
+/* ---------- Тёмная тема ---------- */
+html.dark body {
+    background: linear-gradient(135deg, #1a1325, #2a1830);
+    background-attachment: fixed;
+    color: #eadff5;
+}
+
+html.dark header {
+    background: rgba(30, 22, 42, 0.85);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+
+html.dark header h1 {
+    color: #cfa8f0;
+}
+
+html.dark nav a {
+    color: #d9c9e8;
+}
+
+html.dark nav a:hover {
+    color: #f0a6d0;
+}
+
+html.dark nav a.login {
+    border-color: #b78be5;
+    color: #cfa8f0;
+}
+
+html.dark nav a.login:hover {
+    background: #b78be5;
+    color: white;
+}
+
+html.dark .description,
+html.dark .form-subtitle,
+html.dark .switch-text {
+    color: #b9a8c9;
+}
+
+html.dark .feature,
+html.dark .form-card {
+    background: rgba(40, 30, 56, 0.85);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .feature:hover {
+    box-shadow: 0 16px 36px rgba(183, 139, 229, 0.25);
+}
+
+html.dark .feature h3,
+html.dark .forgot,
+html.dark .switch-text a,
+html.dark .form-message,
+html.dark .photo-button {
+    color: #cfa8f0;
+}
+
+html.dark .feature p,
+html.dark .field label,
+html.dark .remember {
+    color: #d9c9e8;
+}
+
+html.dark .field input,
+html.dark .field select,
+html.dark .field textarea {
+    background: #1f1730;
+    border-color: #3d2f55;
+    color: #eadff5;
+}
+
+html.dark .field input::placeholder,
+html.dark .field textarea::placeholder {
+    color: #8a7a9c;
+}
+
+html.dark .field input:focus,
+html.dark .field select:focus,
+html.dark .field textarea:focus {
+    border-color: #b78be5;
+}
+
+html.dark .photo-upload {
+    background: linear-gradient(135deg, #3d2f55, #4a2d45);
+}
+
+html.dark .photo-button:hover {
+    background: #b78be5;
+    color: white;
+}
+
+html.dark .toggle-password:hover {
+    background: #3d2f55;
+}
+/* ---------- Раздел «Возможности» ---------- */
+#features {
+    scroll-margin-top: 100px; /* чтобы шапка не закрывала заголовок */
+    padding-bottom: 80px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 36px;
+}
+
+#features .feature-list {
+    padding-bottom: 0;
+}
+/* ---------- Страница «Возможности» ---------- */
+.features-hero {
+    padding-bottom: 50px;
+}
+
+.cta-block {
+    padding: 30px 0 90px;
+}
+
+.cta-block .section-title {
+    margin-bottom: 24px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 36px;
+}
+/* ---------- Яркая подсветка ---------- */
+
+/* Карточки: мягкое свечение всегда, сильное при наведении */
+.feature {
+    box-shadow: 0 0 22px rgba(183, 139, 229, 0.35);
+    border: 1px solid rgba(183, 139, 229, 0.35);
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    border-color: #ed9bc5;
+    box-shadow:
+        0 0 18px rgba(237, 155, 197, 0.7),
+        0 0 45px rgba(183, 139, 229, 0.6);
+}
+
+/* Кнопка */
+button,
+.main-button {
+    box-shadow: 0 0 20px rgba(183, 139, 229, 0.55);
+}
+
+button:hover,
+.main-button:hover {
+    box-shadow:
+        0 0 20px rgba(237, 155, 197, 0.9),
+        0 0 50px rgba(183, 139, 229, 0.8);
+}
+
+/* Заголовок «Возможности» */
+.section-title {
+    text-shadow: 0 0 18px rgba(183, 139, 229, 0.6);
+}
+
+/* Тёмная тема: ещё ярче */
+html.dark .feature {
+    box-shadow: 0 0 26px rgba(183, 139, 229, 0.45);
+    border-color: rgba(207, 168, 240, 0.5);
+}
+
+html.dark .feature:hover {
+    box-shadow:
+        0 0 22px rgba(237, 155, 197, 0.85),
+        0 0 60px rgba(183, 139, 229, 0.75);
+}
+
+html.dark .section-title {
+    text-shadow:
+        0 0 12px rgba(207, 168, 240, 0.9),
+        0 0 32px rgba(183, 139, 229, 0.7);
+}
+/* ---------- Тёмная тема на основе NCS S 6030-R50B (#6B4E7D) ---------- */
+html.dark {
+    --base: #6B4E7D;        /* основной цвет */
+    --base-dark: #54405F;   /* карточки, поля */
+    --base-darker: #3A2B45; /* шапка */
+    --bg-1: #2A2033;        /* фон, верх */
+    --bg-2: #1C1523;        /* фон, низ */
+    --accent: #C9A9DC;      /* заголовки, ссылки */
+    --accent-2: #E3C9EE;    /* наведение */
+    --text: #F0E6F5;
+    --text-soft: #CDBBD9;
+}
+
+html.dark body {
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    background-attachment: fixed;
+    color: var(--text);
+}
+
+html.dark header {
+    background: rgba(58, 43, 69, 0.92);
+}
+
+html.dark header h1,
+html.dark .feature h3,
+html.dark .forgot,
+html.dark .switch-text a,
+html.dark .form-message {
+    color: var(--accent);
+}
+
+html.dark nav a {
+    color: var(--text-soft);
+}
+
+html.dark nav a:hover {
+    color: var(--accent-2);
+}
+
+html.dark nav a.login,
+html.dark .photo-button {
+    border-color: var(--base);
+    color: var(--accent);
+}
+
+html.dark nav a.login:hover,
+html.dark .photo-button:hover {
+    background: var(--base);
+    color: #fff;
+}
+
+html.dark .theme-toggle {
+    border-color: var(--base);
+}
+
+html.dark .description,
+html.dark .form-subtitle,
+html.dark .switch-text,
+html.dark .feature p,
+html.dark .field label,
+html.dark .remember {
+    color: var(--text-soft);
+}
+
+html.dark .feature,
+html.dark .form-card {
+    background: var(--base-dark);
+}
+
+html.dark .feature:hover {
+    background: var(--base);
+}
+
+html.dark .field input,
+html.dark .field select,
+html.dark .field textarea {
+    background: var(--bg-1);
+    border-color: var(--base);
+    color: var(--text);
+}
+
+html.dark .field input:focus,
+html.dark .field select:focus,
+html.dark .field textarea:focus {
+    border-color: var(--accent);
+}
+
+html.dark .photo-upload {
+    background: var(--base);
+}
+
+html.dark button,
+html.dark .main-button {
+    background: linear-gradient(90deg, #8E6BA3, #B98BC9);
+    color: #fff;
+}
+
+html.dark h2 span {
+    background: linear-gradient(90deg, #C9A9DC, #E3B8D6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+/* ---------- Белый текст в карточках (тёмная тема) ---------- */
+html.dark .feature h3 {
+    color: #FFFFFF;
+}
+
+html.dark .feature p {
+    color: #FFFFFF;
+    opacity: 0.95;
+}
+/* ---------- Логотип как ссылка ---------- */
+header h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header h1 a:hover {
+    opacity: 0.85;
+}
+/* ---------- Блок «О сайте» на главной ---------- */
+.about {
+    text-align: center;
+    padding: 30px 0 10px;
+}
+
+.about .description {
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    background: linear-gradient(90deg, #b78be5, #ed9bc5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+/* ---------- Меньше отступ перед «Возможности» ---------- */
+.feature-list {
+    padding-bottom: 20px;
+}
+
+#features .section-title {
+    margin-top: 0;
+}
+/* ---------- Логотип с глазом ---------- */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-eye {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+
+.logo:hover .logo-eye {
+    transform: scaleY(0.85) scale(1.08);
+}
+
+/* В тёмной теме зрачок светлее, чтобы был виден */
+html.dark .logo-eye circle:nth-of-type(2) {
+    fill: #1C1523;
+}
+/* ---------- Подвал ---------- */
+footer {
+    margin-top: 60px;
+    padding: 36px 8%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 22px;
+    font-weight: 800;
+    color: #a56acb;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #55445f;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #d47bb0;
+}
+
+.footer-note {
+    font-size: 14px;
+    color: #6b5a78;
+}
+
+html.dark footer {
+    background: rgba(58, 43, 69, 0.92);
+}
+
+html.dark .footer-brand {
+    color: #C9A9DC;
+}
+
+html.dark .footer-links a,
+html.dark .footer-note {
+    color: #CDBBD9;
+}
+
+html.dark .footer-links a:hover {
+    color: #E3C9EE;
+}
+/* ---------- Текстовые страницы ---------- */
+.text-page {
+    max-width: 720px;
+}
+
+.text-page h3 {
+    margin: 26px 0 8px;
+    color: #a56acb;
+}
+
+.text-page p {
+    line-height: 1.7;
+    color: #55445f;
+}
+
+.text-page a {
+    color: #a56acb;
+    font-weight: 600;
+}
+
+html.dark .text-page h3 {
+    color: #C9A9DC;
+}
+
+html.dark .text-page p {
+    color: #CDBBD9;
+}
+
+html.dark .text-page a {
+    color: #E3C9EE;
+}
+/* ---------- Кнопка «На главную» ---------- */
+.back-button {
+    display: block;
+    width: fit-content;
+    margin: 36px auto 0;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #b78be5, #ed9bc5);
+    color: white !important;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+}
+
+html.dark .back-button {
+    background: linear-gradient(90deg, #8E6BA3, #B98BC9);
+    color: #fff !important;
+}
+/* ---------- Телефоны ---------- */
+@media (max-width: 640px) {
+    header {
+        padding: 14px 5%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .logo-eye {
+        width: 30px;
+        height: 30px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a.login {
+        padding: 8px 16px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .hero {
+        padding: 50px 0 30px;
+    }
+
+    .description {
+        font-size: 17px;
+    }
+
+    .feature {
+        padding: 24px 20px;
+    }
+
+    footer {
+        padding: 28px 5%;
+    }
+}

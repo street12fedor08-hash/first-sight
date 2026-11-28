@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать анкету — First Sight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>
+    <a href="index.html" class="logo">
+        <svg class="logo-eye" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="eyeGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#b78be5"/>
+                    <stop offset="1" stop-color="#ed9bc5"/>
+                </linearGradient>
+            </defs>
+            <!-- контур глаза -->
+            <path d="M2 16C6 8.5 11.5 5 16 5s10 3.5 14 11c-4 7.5-9.5 11-14 11S6 23.5 2 16Z"
+                  fill="none" stroke="url(#eyeGradient)" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- радужка -->
+            <circle cx="16" cy="16" r="6.2" fill="url(#eyeGradient)"/>
+            <!-- зрачок -->
+            <circle cx="16" cy="16" r="2.6" fill="#393044"/>
+            <!-- блик -->
+            <circle cx="18" cy="14" r="1.2" fill="#ffffff"/>
+        </svg>
+        First Sight
+    </a>
+</h1>
+        <nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">🌙</button>
+            <a href="login.html" class="login">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-card">
+            <h2 class="form-title">Создай свою анкету</h2>
+            <p class="form-subtitle">Расскажи немного о себе, и первый взгляд будет удачным.</p>
+
+            <form id="profile-form">
+
+                <div class="photo-upload">
+                    <img id="photo-preview" src="" alt="" hidden>
+                    <span id="photo-placeholder">📷</span>
+                </div>
+                <label class="photo-button">
+                    Выбрать фото
+                    <input type="file" id="photo" accept="image/*" hidden>
+                </label>
+
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" placeholder="Как тебя зовут?" required>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="age">Возраст</label>
+                        <input type="number" id="age" min="18" max="99" placeholder="18+" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">Город</label>
+                        <input type="text" id="city" placeholder="Твой город">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="goal">Что ищешь?</label>
+                    <select id="goal">
+                        <option>Общение</option>
+                        <option>Разовое знакомство</option>
+                        <option>Серьёзные отношения</option>
+                        <option>Пока не знаю</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="about">О себе</label>
+                    <textarea id="about" rows="5" maxlength="500" placeholder="Интересы, увлечения, чем живёшь..."></textarea>
+                </div>
+
+                <button type="submit">Создать анкету</button>
+                <p id="form-message" class="form-message" hidden></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const photoInput = document.getElementById('photo');
+        const preview = document.getElementById('photo-preview');
+        const placeholder = document.getElementById('photo-placeholder');
+        const form = document.getElementById('profile-form');
+        const message = document.getElementById('form-message');
+
+        // Показываем выбранное фото
+        photoInput.addEventListener('change', () => {
+            const file = photoInput.files[0];
+            if (!file) return;
+            preview.src = URL.createObjectURL(file);
+            preview.hidden = false;
+            placeholder.hidden = true;
+        });
+
+        // Отправка формы
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            message.textContent = 'Готово, ' + name + '! Твоя анкета создана 💜';
+            message.hidden = false;
+        });
+        <footer>
+    <div class="footer-inner">
+        <p class="footer-brand">First Sight</p>
+        <nav class="footer-links">
+            <a href="rules.html">Правила</a>
+            <a href="privacy.html">Конфиденциальность</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <p class="footer-note"> Сайт для подростков от 14 © 2026 First Sight</p>
+    </div>
+</footer>
+    </script>
+
+</body>
+</html>
